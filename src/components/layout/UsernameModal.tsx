@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { UserRound, ArrowRight, X } from "lucide-react";
+import { UserRound, ArrowRight, } from "lucide-react";
 import { Button } from "../customUi/Button";
 import { Field, Input } from "../customUi/Input";
 import { useUser } from "../../contexts/userContext";
