@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import type { Task, TaskPriority, TaskStatus } from "./taskTypes";
+import type { TaskPriority, TaskStatus } from "./taskTypes";
 import type { StatTone } from "../../components/dashboard/StatCard";
 
 /** Which of the five task list views to render. */
@@ -49,15 +49,6 @@ export interface TaskFilters {
   priority: TaskPriority | "all";
   dueDate: DueDateFilter | "any";
   sort: SortOption;
-}
-
-/** Mock content for one page view. Replace with your real data later. */
-export interface TaskPageMock {
-  /** Rows shown on the current page, already in the page's default order. */
-  tasks: Task[];
-  /** Total number of matching tasks across all pagination pages. */
-  totalCount: number;
-  stats: Partial<Record<StatKey, number>>;
 }
 
 export interface TaskListPageProps {

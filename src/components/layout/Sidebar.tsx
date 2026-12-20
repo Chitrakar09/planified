@@ -38,11 +38,12 @@ export const settingsNavItem: NavItem = {
   route: "settings",
 };
 
-const quickFilters = [
-  { label: "Todo", dot: "bg-todo" },
-  { label: "Ongoing", dot: "bg-ongoing" },
-  { label: "Completed", dot: "bg-done" },
-];
+// use on later updates
+// const quickFilters = [
+//   { label: "Todo", dot: "bg-todo" },
+//   { label: "Ongoing", dot: "bg-ongoing" },
+//   { label: "Completed", dot: "bg-done" },
+// ];
 
 function SidebarLink({
   item,
@@ -99,6 +100,8 @@ export function Sidebar({ activeId, onSelect }: SidebarProps) {
             </li>
           ))}
         </ul>
+
+        {/* option for quick filters */}
         {/* 
         <div className="mt-5 border-t border-line pt-5">
           <p className="px-3 text-xs font-medium text-muted">Quick filters</p>

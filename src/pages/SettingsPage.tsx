@@ -1,18 +1,11 @@
 import { useEffect, useState } from "react";
-import type { ButtonHTMLAttributes, FormEvent, ReactNode } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { Check, Pencil, Trash2, UserRound } from "lucide-react";
 import { Button } from "../components/customUi/Button";
 import { Field, Input } from "../components/customUi/Input";
 import { useUser } from "../contexts/userContext";
 import { cn } from "../lib/cn";
 import { useTask } from "../contexts/taskContext";
-
-/* -------------------------------------------------------------------------- */
-/* UI-only demo data                                                           */
-/* -------------------------------------------------------------------------- */
-
-// MOCK: stands in for the real number of tasks. Replace with `tasks.length` from useTask().
-const MOCK_TASK_COUNT = 24;
 
 const USERNAME_MAX_LENGTH = 30;
 
@@ -178,8 +171,7 @@ function UsernameEditor({
 function ProfileSection() {
   // The current username is only READ from the user context.
   const { userName: currentUserName, setUsername } = useUser();
-
-  // UI-only: the edited name lives in local state and is not persisted anywhere.
+  
   const [userName, setUserName] = useState(currentUserName);
   const [isEditing, setIsEditing] = useState(false);
   const [justSaved, setJustSaved] = useState(false);
@@ -344,7 +336,6 @@ function DeleteConfirmationDialog({
 /* -------------------------------------------------------------------------- */
 
 function DataManagementSection() {
-  // UI-only: a fake task count so the confirmation has a visible result.
   const { tasks } = useTask();
   const [taskCount, setTaskCount] = useState(tasks.length);
   const [dialogOpen, setDialogOpen] = useState(false);

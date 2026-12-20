@@ -19,7 +19,6 @@ import { PriorityBadge, StatusBadge } from "../dashboard/tasks/Badges";
 
 interface TaskDueDateProps {
   task: Task;
-  page: TaskPageType;
 }
 
 /** Whole days between today and an ISO date. Negative = in the past. */
@@ -48,7 +47,7 @@ const statusIcons: Record<TaskStatus, { icon: LucideIcon; color: string }> = {
 };
 
 /** Due date text. Overdue gets a subtle warning, today is highlighted. */
-function TaskDueDate({ task, page }: TaskDueDateProps) {
+function TaskDueDate({ task }: TaskDueDateProps) {
   const base = "inline-flex items-center gap-1.5 text-xs font-medium";
 
   // Completed page: show when it was finished (updatedAt stands in for that).
@@ -176,7 +175,7 @@ export default function TaskRow({ task, page, onEdit }: TaskRowProps) {
         {/* Mobile: due date first, then badges. Desktop: aligned columns. */}
         <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 md:mt-0 md:flex-nowrap md:gap-3">
           <div className="order-first md:order-last md:w-40">
-            <TaskDueDate task={task} page={page} />
+            <TaskDueDate task={task} />
           </div>
           <div className="md:w-24">
             <PriorityBadge priority={task.priority} />

@@ -1,4 +1,5 @@
-import type { TaskPriority, TaskStatus } from "../types/task";
+import type { TaskPriority, TaskStatus } from "../utils/types/taskTypes";
+
 
 export interface OptionConfig {
   label: string;
