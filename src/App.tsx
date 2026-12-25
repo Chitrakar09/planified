@@ -1,12 +1,11 @@
 import { TaskProvider } from "./contexts/taskContext.ts";
 import type { Task, UpdatedTask } from "./utils/types/taskTypes.ts";
 import { useEffect, useState } from "react";
-import type { NavItemId, routeType } from "./utils/types/uiTypes.ts";
 import { MobileNav } from "./components/layout/MobileNav";
 import { Sidebar } from "./components/layout/Sidebar";
 import { UserProvider } from "./contexts/userContext.ts";
 import { UsernameModal } from "./components/layout/UsernameModal.tsx";
-import { Outlet, useLocation } from "react-router";
+import { Outlet} from "react-router";
 
 function App() {
   const [tasks, setTasks] = useState<Task[]>(() => {
@@ -19,22 +18,6 @@ function App() {
 
     return storedUsername ? JSON.parse(storedUsername) : "";
   });
-
-  let location = useLocation();
-  const pathname: routeType = location.pathname.replace("/", "") as routeType;
-  const routeToNav: Record<routeType, NavItemId> = {
-    "": "dashboard",
-    all: "all-tasks",
-    today: "today",
-    upcoming: "upcoming",
-    overdue: "overdue",
-    completed: "completed",
-    settings: "settings",
-  };
-
-  const currentPage = routeToNav[pathname];
-
-  const [activeNav, setActiveNav] = useState<NavItemId>(currentPage);
 
   //add Task
   const addTask = (newTask: Task): void => {
@@ -99,8 +82,8 @@ function App() {
       >
         <div className="min-h-screen">
           {!userName && <UsernameModal />}
-          <Sidebar activeId={activeNav} onSelect={setActiveNav} />
-          <MobileNav activeId={activeNav} onSelect={setActiveNav} />
+          <Sidebar />
+          <MobileNav/>
           <main className="lg:pl-64">
             <Outlet />
           </main>
