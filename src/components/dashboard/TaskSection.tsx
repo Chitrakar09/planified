@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import { EmptyState } from "../common/EmptyState";
 import type { Task } from "../../utils/types/taskTypes";
 import { TaskCard } from "./tasks/TaskCard";
+import { useNavigate } from "react-router";
 
 interface TaskSectionProps {
   title: string;
@@ -13,7 +14,6 @@ interface TaskSectionProps {
   /** Hide the due date when every task shares it (e.g. Today's Tasks). */
   showDueDate?: boolean;
   onEditTask?: (task: Task) => void;
-  onViewAll?: () => void;
 }
 
 export function TaskSection({
@@ -25,11 +25,21 @@ export function TaskSection({
   emptyDescription,
   showDueDate = true,
   onEditTask,
-  onViewAll,
 }: TaskSectionProps) {
+  let navigate=useNavigate();
   let tasksToShow: Task[];
   if (title === "Today's Tasks") tasksToShow = tasks.slice(0, 5);
   else tasksToShow = tasks.slice(0, 4);
+
+  const handleViewAll=():void=>{
+    if(title==="Today's Tasks"){
+      navigate("/today")
+    }
+    else if(title==="Upcoming Tasks"){
+      navigate("/upcoming")
+    }
+    else navigate("/overdue")
+  }
   return (
     <section aria-labelledby={`${title}-heading`} className="space-y-3">
       <div className="flex items-center justify-between">
@@ -43,7 +53,7 @@ export function TaskSection({
           (title !== "Today's Tasks" && tasks.length > 4)) && (
           <button
             type="button"
-            onClick={onViewAll}
+            onClick={handleViewAll}
             className="rounded-md px-2 py-1 text-sm font-medium text-brand hover:bg-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
           >
             View all
