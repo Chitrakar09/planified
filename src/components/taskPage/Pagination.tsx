@@ -6,12 +6,11 @@ interface PaginationProps {
   totalPages: number;
   totalCount: number;
   onPageChange: (page: number) => void;
+  PAGE_SIZE: number;
 }
 
-const PAGE_SIZE = 8;
-
 /** Visual pagination only. Hook `onPageChange` up to your own slicing logic. */
-export default function Pagination({ currentPage, totalPages, totalCount, onPageChange }: PaginationProps) {
+export default function Pagination({ currentPage, totalPages, totalCount, onPageChange, PAGE_SIZE }: PaginationProps) {
   const start = (currentPage - 1) * PAGE_SIZE + 1;
   const end = Math.min(currentPage * PAGE_SIZE, totalCount);
   const pageNumbers = Array.from({ length: Math.min(totalPages, 5) }, (_, i) => i + 1);

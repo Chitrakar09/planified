@@ -44,7 +44,6 @@ export default function TaskListView({ page }: TaskListPageProps) {
   const config = PAGE_CONFIG[page];
   const [modal, setModal] = useState<ModalState | null>(null);
   const [filteredTask, setFilteredTask] = useState<Task[]>(tasks);
- 
 
   // Stats and DATA
   const stats = getPageStats(tasks, page);
@@ -73,22 +72,11 @@ export default function TaskListView({ page }: TaskListPageProps) {
   );
 
   // Pagination
-  const totalCount = tasks.length;
+  const totalCount = filteredTask.length;
   const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
   const [currentPage, setCurrentPage] = useState(1);
   const startIndex = (currentPage - 1) * PAGE_SIZE;
-   const [paginatedTasks, setPaginatedTasks] = useState<Task[]>(filteredTask.slice(
-      startIndex,
-      startIndex + PAGE_SIZE,
-    ));
-
-  useEffect(() => {
-    const paginatedTasks = filteredTask.slice(
-      startIndex,
-      startIndex + PAGE_SIZE,
-    );
-    setPaginatedTasks(paginatedTasks)
-  }, [startIndex]);
+  const paginatedTasks = filteredTask.slice(startIndex, startIndex + PAGE_SIZE);
 
   useEffect(() => {
     setCurrentPage(1);
@@ -130,6 +118,7 @@ export default function TaskListView({ page }: TaskListPageProps) {
               totalPages={totalPages}
               totalCount={totalCount}
               onPageChange={setCurrentPage}
+              PAGE_SIZE={PAGE_SIZE}
             />
           )}
         </>
