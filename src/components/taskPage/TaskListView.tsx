@@ -39,17 +39,18 @@ const emptyFilters: Omit<TaskFilters, "sort"> = {
 };
 
 export default function TaskListView({ page }: TaskListPageProps) {
-  const {tasks}=useTask()
+  const { tasks } = useTask();
 
   const config = PAGE_CONFIG[page];
   const [modal, setModal] = useState<ModalState | null>(null);
   const [filteredTask, setFilteredTask] = useState<Task[]>(tasks);
+ 
 
   // Stats and DATA
-  const stats= getPageStats(tasks,page)
-  
+  const stats = getPageStats(tasks, page);
+
   // Filters
-  const [filters,setFilters] = useState<TaskFilters>({
+  const [filters, setFilters] = useState<TaskFilters>({
     ...emptyFilters,
     sort: config.defaultSort,
   });
@@ -76,11 +77,22 @@ export default function TaskListView({ page }: TaskListPageProps) {
   const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
   const [currentPage, setCurrentPage] = useState(1);
   const startIndex = (currentPage - 1) * PAGE_SIZE;
-  const paginatedTasks = filteredTask.slice(startIndex, startIndex + PAGE_SIZE);
+   const [paginatedTasks, setPaginatedTasks] = useState<Task[]>(filteredTask.slice(
+      startIndex,
+      startIndex + PAGE_SIZE,
+    ));
 
   useEffect(() => {
-  setCurrentPage(1);
-}, [filters, page]);
+    const paginatedTasks = filteredTask.slice(
+      startIndex,
+      startIndex + PAGE_SIZE,
+    );
+    setPaginatedTasks(paginatedTasks)
+  }, [startIndex]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [filters, page]);
 
   useEffect(() => {
     window.scrollTo({ top: 0 });
