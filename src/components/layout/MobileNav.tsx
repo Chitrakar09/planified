@@ -3,12 +3,7 @@ import { MoreHorizontal } from "lucide-react";
 import { cn } from "../../lib/cn";
 import type { NavItem, NavItemId } from "../../utils/types/uiTypes";
 import { mainNavItems, settingsNavItem } from "./Sidebar";
-import { useNavigate } from "react-router";
-
-interface MobileNavProps {
-  activeId: NavItemId;
-  onSelect: (id: NavItemId) => void;
-}
+import { matchPath, NavLink, useLocation } from "react-router";
 
 /** True while the page is scrolling down; flips back as soon as the user scrolls up. */
 function useHideOnScroll(): boolean {
@@ -90,13 +85,16 @@ export const moreNavItems: NavItem[] = [
  * White capsule matching the site cards: icons only, with the active item expanded into a labelled pill.
  * Hides when scrolling down and returns when scrolling up.
  */
-export function MobileNav({ activeId, onSelect }: MobileNavProps) {
+export function MobileNav() {
   const [moreOpen, setMoreOpen] = useState(false);
   const scrolledDown = useHideOnScroll();
   const rootRef = useRef<HTMLDivElement>(null);
-  const moreActive = moreNavItems.some((item) => item.id === activeId);
+  const { pathname } = useLocation();
+  const moreActive = moreNavItems.some(
+    ({ route }) =>
+      matchPath({ path: `/${route}`, end: true }, pathname) !== null,
+  );
   const hidden = scrolledDown && !moreOpen;
-  let navigate=useNavigate();
 
   useEffect(() => {
     if (!moreOpen) return;
@@ -114,8 +112,7 @@ export function MobileNav({ activeId, onSelect }: MobileNavProps) {
     };
   }, [moreOpen]);
 
-  const select = (id: NavItemId) => {
-    onSelect(id);
+  const closeMore = () => {
     setMoreOpen(false);
   };
 
@@ -134,26 +131,22 @@ export function MobileNav({ activeId, onSelect }: MobileNavProps) {
             id="more-menu"
             className="absolute bottom-full right-0 mb-3 w-56 space-y-1 rounded-2xl border border-line bg-white p-2 shadow-[0_8px_24px_rgba(23,32,51,0.12)]"
           >
-            {moreNavItems.map(({ id, label, icon: Icon,route }) => (
+            {moreNavItems.map(({ id, label, icon: Icon, route }) => (
               <li key={id}>
-                <button
-                  type="button"
-                  onClick={() => {
-                    select(id);
-                    navigate(`/${route}`);
-                  }}
-                  aria-current={activeId === id ? "page" : undefined}
-                  className={cn(
-                    "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
-                    activeId === id
-                      ? "bg-tint text-brand"
-                      : "text-ink hover:bg-tint",
-                  )}
+                <NavLink
+                  to={`/${route}`}
+                  onClick={closeMore}
+                  className={({ isActive }) =>
+                    cn(
+                      "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
+                      "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40",
+                      isActive ? "bg-tint text-brand" : "text-ink hover:bg-tint",
+                    )
+                  }
                 >
                   <Icon className="h-4.5 w-4.5" aria-hidden="true" />
                   {label}
-                </button>
+                </NavLink>
               </li>
             ))}
           </ul>
@@ -163,25 +156,21 @@ export function MobileNav({ activeId, onSelect }: MobileNavProps) {
           aria-label="Primary"
           className="flex items-center justify-between rounded-full border border-line bg-white p-2 shadow-[0_8px_24px_rgba(23,32,51,0.14)]"
         >
-          {bottomNavItems.map(({ id, label, icon: Icon,route }) => {
-            const active = activeId === id;
-            return (
-              <button
-                key={id}
-                type="button"
-               onClick={() => {
-                    select(id);
-                    navigate(`/${route}`);
-                  }}
-                aria-label={label}
-                aria-current={active ? "page" : undefined}
-                className={cn(itemBase, itemState(active))}
-              >
-                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <ItemLabel active={active}>{label}</ItemLabel>
-              </button>
-            );
-          })}
+          {bottomNavItems.map(({ id, label, icon: Icon, route }) => (
+            <NavLink
+              key={id}
+              to={`/${route}`}
+              aria-label={label}
+              className={({ isActive }) => cn(itemBase, itemState(isActive))}
+            >
+              {({ isActive }) => (
+                <>
+                  <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <ItemLabel active={isActive}>{label}</ItemLabel>
+                </>
+              )}
+            </NavLink>
+          ))}
           <button
             type="button"
             onClick={() => setMoreOpen((open) => !open)}

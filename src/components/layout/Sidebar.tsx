@@ -1,7 +1,6 @@
-import { cn } from "../../lib/cn";
-import type { NavItem, NavItemId } from "../../utils/types/uiTypes";
+import type { NavItem } from "../../utils/types/uiTypes";
 import { Logo } from "./Logo";
-import { useNavigate } from "react-router";
+import { NavLink } from "react-router";
 import {
   AlertCircle,
   CalendarClock,
@@ -11,11 +10,6 @@ import {
   ListChecks,
   Settings,
 } from "lucide-react";
-
-interface SidebarProps {
-  activeId: NavItemId;
-  onSelect: (id: NavItemId) => void;
-}
 
 export const mainNavItems: NavItem[] = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, route: "" },
@@ -45,43 +39,35 @@ export const settingsNavItem: NavItem = {
 //   { label: "Completed", dot: "bg-done" },
 // ];
 
-function SidebarLink({
-  item,
-  active,
-  onSelect,
-}: {
-  item: NavItem;
-  active: boolean;
-  onSelect: (id: NavItemId) => void;
-}) {
+function SidebarLink({ item }: { item: NavItem;}) {
   const Icon = item.icon;
-  let navigate = useNavigate();
   return (
-    <button
-      type="button"
-      onClick={() => {
-        onSelect(item.id);
-        navigate(`/${item.route}`);
-      }}
-      aria-current={active ? "page" : undefined}
-      className={cn(
-        "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/20",
-        active
-          ? "bg-tint text-brand"
-          : item.id === "settings"
-            ? "text-muted hover:bg-tint hover:text-ink"
-            : "text-muted hover:ring-2 hover:ring-brand/40 hover:text-ink",
-      )}
+    <NavLink
+      to={`/${item.route}`}
+      className={({ isActive }) =>
+        `flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/20 ${
+          isActive
+            ? "bg-tint text-brand"
+            : item.id === "settings"
+              ? "text-muted hover:bg-tint hover:text-ink"
+              : "text-muted hover:ring-2 hover:ring-brand/40 hover:text-ink"
+        }`
+      }
     >
       <Icon className="h-4.5 w-4.5" aria-hidden="true" />
       {item.label}
-    </button>
+    </NavLink>
   );
 }
+/* 
+ ? "bg-tint text-brand"
+          : item.id === "settings"
+            ? "text-muted hover:bg-tint hover:text-ink"
+            : "text-muted hover:ring-2 hover:ring-brand/40 hover:text-ink",
 
+*/
 /** Desktop sidebar (lg and up). Hidden on smaller screens, where MobileNav is used. */
-export function Sidebar({ activeId, onSelect }: SidebarProps) {
+export function Sidebar() {
   return (
     <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col border-r border-line bg-white lg:flex">
       <div className="px-5 py-5">
@@ -92,11 +78,7 @@ export function Sidebar({ activeId, onSelect }: SidebarProps) {
         <ul className="space-y-1">
           {mainNavItems.map((item) => (
             <li key={item.id}>
-              <SidebarLink
-                item={item}
-                active={activeId === item.id}
-                onSelect={onSelect}
-              />
+              <SidebarLink item={item} />
             </li>
           ))}
         </ul>
@@ -125,11 +107,7 @@ export function Sidebar({ activeId, onSelect }: SidebarProps) {
       </nav>
 
       <div className="space-y-3 border-t border-line p-1">
-        <SidebarLink
-          item={settingsNavItem}
-          active={activeId === "settings"}
-          onSelect={onSelect}
-        />
+        <SidebarLink item={settingsNavItem} />
       </div>
     </aside>
   );
